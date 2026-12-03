@@ -1,0 +1,16 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.coverage
+node_modules/
+dist/
+*.sqlite3
+backend/.env
+backend/media/
+backend/staticfiles/
+.DS_Store
+Thumbs.db
