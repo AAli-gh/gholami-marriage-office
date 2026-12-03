@@ -1,6 +1,7 @@
 (() => {
   const meta = document.querySelector('meta[name="api-base"]');
-  const configuredBase = meta?.content.trim().replace(/\/$/, "") || "";
+  const pageHostIsDemo = /(^|\.)github\.io$/i.test(window.location.hostname);
+  const configuredBase = pageHostIsDemo ? "" : (meta?.content.trim().replace(/\/$/, "") || "");
   let csrfTokenPromise;
 
   class APIError extends Error {
