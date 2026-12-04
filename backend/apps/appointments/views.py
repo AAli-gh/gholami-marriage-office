@@ -134,10 +134,14 @@ class AdminAppointmentDetailView(CsrfProtectedAPIView):
                 target_status = values.get("status", appointment.status)
                 confirmed_date = values.get("confirmed_date", appointment.confirmed_date)
                 confirmed_time = values.get("confirmed_time", appointment.confirmed_time)
-                locking_slot = target_status == Appointment.Status.APPROVED or (
-                    target_status == Appointment.Status.COMPLETED and appointment.status == Appointment.Status.APPROVED
+                confirmed_slot_changed = (confirmed_date, confirmed_time) != previous_confirmed
+                needs_slot_validation = (
+                    target_status == Appointment.Status.APPROVED
+                    and (appointment.status != Appointment.Status.APPROVED or confirmed_slot_changed)
+                ) or (
+                    target_status == Appointment.Status.COMPLETED and confirmed_slot_changed
                 )
-                if locking_slot:
+                if needs_slot_validation:
                     if not confirmed_date or not confirmed_time:
                         return Response({"detail": "برای تأیید باید تاریخ و ساعت قطعی مشخص باشد."}, status=status.HTTP_400_BAD_REQUEST)
                     guard, _ = SlotGuard.objects.get_or_create(slot_date=confirmed_date, slot_time=confirmed_time)

@@ -97,6 +97,10 @@ class AppointmentAdminSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         instance = self.instance
         target_status = attrs.get("status", instance.status)
+        has_confirmed_date = "confirmed_date" in attrs
+        has_confirmed_time = "confirmed_time" in attrs
+        if has_confirmed_date != has_confirmed_time:
+            raise serializers.ValidationError("تاریخ و ساعت قطعی باید با هم تعیین شوند.")
         allowed = {
             Appointment.Status.PENDING: {Appointment.Status.PENDING, Appointment.Status.APPROVED, Appointment.Status.REJECTED, Appointment.Status.CANCELLED},
             Appointment.Status.APPROVED: {Appointment.Status.APPROVED, Appointment.Status.CANCELLED, Appointment.Status.COMPLETED},
