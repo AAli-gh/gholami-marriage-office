@@ -5,4 +5,4 @@ class OfficeConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "apps.office"
     label = "office"
-    verbose_name = "اطلاعات دفترخانه"
+    verbose_name = "اطلاعات دفتر حقوقی"

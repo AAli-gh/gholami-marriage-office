@@ -4,7 +4,7 @@ from django.db import models
 
 class OfficeProfile(models.Model):
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
-    display_name = models.CharField(max_length=180, default="دفتر ازدواج غلامی")
+    display_name = models.CharField(max_length=180, default="دفتر وکالت غلامی")
     address = models.TextField(blank=True)
     phone_number = models.CharField(max_length=20, blank=True)
     working_hours_note = models.CharField(max_length=220, blank=True)
@@ -14,8 +14,8 @@ class OfficeProfile(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        verbose_name = "اطلاعات دفترخانه"
-        verbose_name_plural = "اطلاعات دفترخانه"
+        verbose_name = "اطلاعات دفتر حقوقی"
+        verbose_name_plural = "اطلاعات دفتر حقوقی"
 
     def save(self, *args, **kwargs):
         self.pk = 1

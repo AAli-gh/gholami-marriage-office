@@ -62,3 +62,5 @@ The DRF throttles provide application-level limits. Use Redis (`REDIS_URL`) so l
 6. In production set a shared `REDIS_URL`, then set the frontend `api-base` meta tag to the deployed API root and configure matching CORS/CSRF origins.
 
 Run tests with `python -m pytest` from `backend/`; `pytest.ini` selects an isolated SQLite test database. PostgreSQL remains the required production database. In PostgreSQL CI, set both `DB_ENGINE=postgres` with the service connection variables and `TEST_DB_ENGINE=postgres` to run the suite against PostgreSQL and exercise row locks there.
+
+> **وضعیت فعلی فرانت‌اند:** صفحات استاتیک فعلی دفتر وکالت به این API متصل نیستند. فرم مشاورهٔ جدید فقط اعتبارسنجی محلی دارد و داده‌ای ارسال یا ذخیره نمی‌کند. endpointهای نوبت و محتوای توصیف‌شده در این سند از Backend قدیمی مخزن هستند و تا بازبینی نیازها نباید در رابط فعلی فعال شوند.

@@ -1,8 +1,8 @@
 {
-  "name": "gholami-marriage-office",
+  "name": "gholami-law-office",
   "version": "0.1.0",
   "private": true,
-  "description": "Persian RTL website for Gholami Marriage Office",
+  "description": "Persian RTL website for Gholami Law Office",
   "scripts": {
     "serve": "python -m http.server 8000"
   }

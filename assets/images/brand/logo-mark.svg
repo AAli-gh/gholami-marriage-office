@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">نشان ترازوی عدالت</title>
+  <circle cx="32" cy="32" r="29" fill="#101F30"/>
+  <g fill="none" stroke="#C49A4A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+    <path d="M32 13v34M18 20h28M32 14l-2-3h4zM23 20l-8 15m8-15 8 15M41 20l-8 15m8-15 8 15M24 49h16M20 53h24"/>
+    <path d="M10 35c1 5 5 8 9 8s8-3 9-8H10Zm17 0c1 5 5 8 9 8s8-3 9-8H27Z" fill="#C49A4A" fill-opacity=".12"/>
+  </g>
+</svg>

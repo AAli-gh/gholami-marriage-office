@@ -10,7 +10,7 @@ class OfficeProfileView(APIView):
         office = OfficeProfile.objects.filter(pk=1).first()
         if office is None:
             return Response({
-                "display_name": "دفتر ازدواج غلامی",
+                "display_name": "دفتر وکالت غلامی",
                 "address": "",
                 "phone_number": "",
                 "working_hours_note": "",

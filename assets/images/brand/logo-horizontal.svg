@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 64" role="img" aria-labelledby="title">
+  <title id="title">دفتر وکالت غلامی</title>
+  <g fill="none" stroke="#C49A4A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+    <path d="M267 10v39M251 18h32M267 12l-2-3h4zM256 18l-8 16m8-16 8 16M278 18l-8 16m8-16 8 16M258 50h18M253 55h28"/>
+    <path d="M245 34c1 5 5 8 9 8s8-3 9-8h-18Zm17 0c1 5 5 8 9 8s8-3 9-8h-18Z" fill="#C49A4A" fill-opacity=".12"/>
+  </g>
+  <text x="228" y="41" direction="rtl" unicode-bidi="plaintext" text-anchor="end" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#101F30">دفتر وکالت غلامی</text>
+</svg>

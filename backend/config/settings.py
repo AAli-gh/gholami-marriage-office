@@ -1,4 +1,4 @@
-"""Django settings for the marriage office API."""
+"""Django settings for the Gholami law office API."""
 import os
 from pathlib import Path
 
