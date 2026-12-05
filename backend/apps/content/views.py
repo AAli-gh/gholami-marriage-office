@@ -7,6 +7,7 @@ from .serializers import FAQSerializer, RequiredDocumentSerializer
 
 class DocumentListView(ListAPIView):
     permission_classes = [AllowAny]
+    throttle_scope = "public_read"
     serializer_class = RequiredDocumentSerializer
     queryset = RequiredDocument.objects.filter(
         is_published=True,
@@ -19,6 +20,7 @@ class DocumentListView(ListAPIView):
 
 class FAQListView(ListAPIView):
     permission_classes = [AllowAny]
+    throttle_scope = "public_read"
     serializer_class = FAQSerializer
     queryset = FAQ.objects.filter(is_published=True)
     pagination_class = None

@@ -1,5 +1,6 @@
 from django.db import IntegrityError, transaction
 from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from rest_framework import generics, status
 from rest_framework.permissions import AllowAny
@@ -20,7 +21,7 @@ from apps.appointments.serializers import (
 )
 from apps.audit.services import record_staff_event
 from apps.notifications.services import notify_appointment_received, notify_appointment_status
-from apps.permissions import IsOfficeManager, IsOfficeStaff
+from apps.permissions import CanViewAppointmentData, IsOfficeManager
 
 
 class CsrfProtectedAPIView(APIView):
@@ -110,8 +111,10 @@ class AvailableSlotsView(CsrfProtectedAPIView):
         return Response(slot_payload(day, available_times(day)))
 
 
+@method_decorator(never_cache, name="dispatch")
 class AdminAppointmentListView(generics.ListAPIView):
-    permission_classes = [IsOfficeStaff]
+    permission_classes = [CanViewAppointmentData]
+    throttle_scope = "staff_read"
     serializer_class = AppointmentAdminSerializer
     queryset = Appointment.objects.all().select_related()
     filterset_class = AppointmentFilter
@@ -119,8 +122,10 @@ class AdminAppointmentListView(generics.ListAPIView):
     ordering = ("-created_at",)
 
 
+@method_decorator(never_cache, name="dispatch")
 class AdminAppointmentDetailView(CsrfProtectedAPIView):
     permission_classes = [IsOfficeManager]
+    throttle_scope = "staff_write"
 
     def patch(self, request, pk):
         try:

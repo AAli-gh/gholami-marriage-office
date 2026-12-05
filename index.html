@@ -62,11 +62,12 @@
           <div class="consultation-form" id="home-consultation-form" role="form" aria-labelledby="consultation-title">
             <label class="field"><span>نام و نام خانوادگی</span><input name="name" type="text" autocomplete="name" maxlength="120" placeholder="نام شما" required></label>
             <label class="field"><span>شماره تماس</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required></label>
-            <label class="field field-wide"><span>موضوع مشاوره</span><select name="topic" required><option value="">انتخاب موضوع</option><option>دعاوی حقوقی</option><option>دعاوی کیفری</option><option>حقوق ملکی</option><option>حقوق خانواده</option><option>قراردادها</option><option>حقوق تجاری</option><option>سایر موضوعات</option></select></label>
-            <button class="button button-gold field-wide" type="button" data-consultation-submit="home-consultation-form">ارسال درخواست مشاوره <span aria-hidden="true">↗</span></button>
+            <label class="field field-wide"><span>موضوع مشاوره</span><select name="topic" required><option value="">انتخاب موضوع</option><option value="civil">دعاوی حقوقی</option><option value="criminal">دعاوی کیفری</option><option value="property">حقوق ملکی</option><option value="family">حقوق خانواده</option><option value="contracts">قراردادها</option><option value="business">حقوق تجاری</option><option value="other">سایر موضوعات</option></select></label>
+            <label class="consent-field field-wide" data-api-consent hidden><input name="consent" type="checkbox"><span>موافقم نام، شماره تماس، موضوع و توضیح اختیاری برای تماس اولیه در سامانهٔ دفتر دریافت و ذخیره شود. شرح محرمانهٔ پرونده یا مدرک ارسال نمی‌کنم.</span></label>
+            <button class="button button-gold field-wide" type="button" data-consultation-submit="home-consultation-form"><span data-submit-copy>بررسی فرم نمایشی</span><span aria-hidden="true">↗</span></button>
             <div class="form-result field-wide" id="home-consultation-result" role="status" aria-live="polite" hidden></div>
           </div>
-          <small class="panel-note">در نسخهٔ نمایشی، اطلاعات به دفتر ارسال نمی‌شود و در مرورگر ذخیره نخواهد شد.</small>
+          <small class="panel-note" data-consultation-mode>در نسخهٔ نمایشی، اطلاعات به دفتر ارسال نمی‌شود و در مرورگر ذخیره نخواهد شد.</small>
         </div>
         <figure class="office-photo"><img src="assets/images/legal/law-office-interior.webp" alt="تصویر نمونه از کتابخانه و فضای کاری یک دفتر حقوقی" width="253" height="253" loading="lazy"><figcaption>فضای داخلی نمونه · برای نمایش چیدمان سایت</figcaption></figure>
       </div>

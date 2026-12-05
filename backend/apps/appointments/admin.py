@@ -21,7 +21,11 @@ class AppointmentAdmin(admin.ModelAdmin):
         return False
 
     def has_view_permission(self, request, obj=None):
-        return request.user.is_active and request.user.is_staff
+        return bool(
+            request.user.is_active
+            and request.user.is_staff
+            and (request.user.is_manager or request.user.has_perm("appointments.view_appointment"))
+        )
 
 
 @admin.register(SlotGuard)

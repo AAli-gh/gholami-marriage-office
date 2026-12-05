@@ -2,6 +2,7 @@ from datetime import date, time, timedelta
 
 import pytest
 from django.core.cache import cache
+from django.contrib.auth.models import Permission
 from django.urls import reverse
 from rest_framework.test import APIClient
 
@@ -142,6 +143,10 @@ def test_staff_can_read_admin_list_but_cannot_change_appointment(client, future_
     staff = StaffUser.objects.create_user(username="clerk", password="safe-test-password", role=StaffUser.Role.STAFF, is_staff=True)
     client.force_authenticate(staff)
 
+    assert client.get(reverse("api:admin-appointments")).status_code == 403
+    view_permission = Permission.objects.get(content_type__app_label="appointments", codename="view_appointment")
+    staff.user_permissions.add(view_permission)
+    client.force_authenticate(StaffUser.objects.get(pk=staff.pk))
     assert client.get(reverse("api:admin-appointments")).status_code == 200
     changed = client.patch(reverse("api:admin-appointment-detail", kwargs={"pk": appointment.pk}), {"status": "approved"}, format="json")
 
