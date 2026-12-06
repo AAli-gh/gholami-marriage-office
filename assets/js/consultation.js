@@ -65,8 +65,15 @@
     return response.json();
   }
 
-  document.querySelectorAll("[data-consultation-submit]").forEach(button => button.addEventListener("click", async () => {
-    const form = document.getElementById(button.dataset.consultationSubmit);
+  document.querySelectorAll("form[data-consultation-form]").forEach(form => {
+    const button = form.querySelector("[data-consultation-submit]");
+    if (!button) return;
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      form.requestSubmit();
+    });
+    form.addEventListener("submit", async event => {
+    event.preventDefault();
     const result = document.getElementById(form?.id === "home-consultation-form" ? "home-consultation-result" : "page-consultation-result");
     if (!form || !result) return;
     const name = getField(form, "name");
@@ -121,7 +128,8 @@
     } finally {
       button.disabled = originalDisabled;
     }
-  }));
+    });
+  });
 
   const topic = new URLSearchParams(location.search).get("topic");
   if (topic) {

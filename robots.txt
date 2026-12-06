@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /backend/
+Sitemap: https://aali-gh.github.io/gholami-marriage-office/sitemap.xml
